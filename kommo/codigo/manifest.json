@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Kommo Auto Chat",
+  "version": "1.0",
+  "description": "Envía mensajes automáticos en cada chat de Kommo",
+  "permissions": ["tabs", "scripting", "activeTab", "storage"],
+  "host_permissions": [
+    "*://kommo.com/*",
+    "*://*.kommo.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": "logo.avif",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://kommo.com/*", "*://*.kommo.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

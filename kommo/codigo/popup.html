@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Kommo Auto Chat</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        width: 350px;
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        color: #fff;
+      }
+      
+      .container {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+      }
+      
+      .header {
+        text-align: center;
+        border-bottom: 2px solid #10b981;
+        padding-bottom: 15px;
+      }
+      
+      .header h1 {
+        font-size: 18px;
+        margin-bottom: 5px;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .header p {
+        font-size: 12px;
+        color: #94a3b8;
+      }
+      
+      .status-box {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid #10b981;
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      
+      .status-line {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      
+      .status-line:last-child {
+        margin-bottom: 0;
+      }
+      
+      .label {
+        color: #94a3b8;
+        font-weight: 600;
+      }
+      
+      .value {
+        color: #10b981;
+        font-weight: bold;
+      }
+      
+      .controls {
+        display: flex;
+        gap: 10px;
+        flex-direction: column;
+      }
+      
+      .button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      
+      .button-start {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: #fff;
+      }
+      
+      .button-start:hover {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      }
+      
+      .button-stop {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: #fff;
+      }
+      
+      .button-stop:hover {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+      }
+      
+      .button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+      
+      .info {
+        background: rgba(30, 58, 138, 0.3);
+        border: 1px solid #3b82f6;
+        border-radius: 4px;
+        padding: 10px;
+        font-size: 11px;
+        color: #93c5fd;
+        line-height: 1.4;
+      }
+      
+      .spinner {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border: 2px solid #10b981;
+        border-top: 2px solid transparent;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-right: 5px;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🤖 Kommo Auto Chat</h1>
+        <p>Envía "ok" en cada chat automáticamente</p>
+      </div>
+      
+      <div class="status-box">
+        <div class="status-line">
+          <span class="label">Estado:</span>
+          <span class="value" id="status">Detenido</span>
+        </div>
+        <div class="status-line">
+          <span class="label">Chats procesados:</span>
+          <span class="value" id="processed">0</span>
+        </div>
+        <div class="status-line">
+          <span class="label">Chat actual:</span>
+          <span class="value" id="current">Esperando...</span>
+        </div>
+      </div>
+      
+      <div class="controls">
+        <button class="button button-start" id="startBtn">▶ Iniciar</button>
+        <button class="button button-stop" id="stopBtn" disabled>⏹ Detener</button>
+      </div>
+      
+      <div class="info">
+        ℹ️ <strong>Cómo usar:</strong> Abre Kommo, ve a los chats, y presiona "Iniciar". 
+        La extensión escribirá "ok" en cada chat y avanzará automáticamente.
+      </div>
+    </div>
+    
+    <script src="popup.js"></script>
+  </body>
+</html>

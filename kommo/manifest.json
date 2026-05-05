@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Kommo Auto Chat",
+  "version": "1.0",
+  "description": "Envía mensajes automáticos en cada chat de Kommo - escribe 'ok' y va al siguiente",
+  "permissions": ["tabs", "scripting", "activeTab", "storage"],
+  "host_permissions": [
+    "*://kommo.com/*",
+    "*://*.kommo.com/*"
+  ],
+  "background": {
+    "service_worker": "codigo/background.js"
+  },
+  "action": {
+    "default_popup": "codigo/popup.html",
+    "default_icon": {
+      "16": "codigo/icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://kommo.com/*", "*://*.kommo.com/*"],
+      "js": ["codigo/content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
